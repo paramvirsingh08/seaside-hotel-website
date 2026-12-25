@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Seaside Hotel</title>
+        <link rel="icon" href="images/icon.png" type="image/gif" sizes="16x16">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="">
+        <meta name="keywords" content="">
+        <meta name="author" content="">
+
+        <!-- CSS Files
+        ================================================== -->
+        <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css" id="bootstrap">
+        <link rel="stylesheet" href="css/plugins.css" type="text/css">
+        <link rel="stylesheet" href="css/style.css" type="text/css">
+        <link rel="stylesheet" href="css/color.css" type="text/css">
+
+        <!-- color scheme -->
+        <link rel="stylesheet" href="css/colors/brown.css" type="text/css" id="colors">
+        <link rel="stylesheet" href="css/seaside-enhancements.css" type="text/css">
+    </head>
+
+    <body>
+        
+        <header class="ss-header" aria-label="Main navigation">
+                <div class="container">
+                    <div class="ss-navbar">
+                        <a href="index.html" class="ss-brand">
+                            <img src="images/logo.png" alt="Seaside Hotel">
+                        </a>
+
+                        <ul class="ss-nav-links">
+                            <li><a href="index.html" class="active"><i class="fa fa-bed"></i> Stays</a></li>
+                            <li><a href="room.html">Rooms</a></li>
+                            <li><a href="offer.html"><i class="fa fa-tag"></i> Offers</a></li>
+                            <li><a href="booking.html">Booking</a></li>
+                            <li><a href="gallery.html">Gallery</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+
+                        <div class="ss-nav-actions">
+                            <span class="ss-currency-pill" title="Prices displayed in Indian Rupees">INR &#8377;</span>
+                            <div data-ss-auth-slot>
+                                <a href="register.html" class="ss-btn-outline">Register</a>
+                                <a href="login.html" class="ss-btn-gold">Sign in</a>
+                            </div>
+                            <button type="button" id="ss-mobile-toggle" class="ss-mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+                                <i class="fa fa-bars"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div id="ss-mobile-drawer" class="ss-mobile-drawer" aria-label="Mobile menu">
+                <ul>
+                    <li><a href="index.html">Home / Stays</a></li>
+                    <li><a href="room.html">Rooms (3 Columns)</a></li>
+                    <li><a href="room-2-cols.html">Rooms (2 Columns)</a></li>
+                    <li><a href="offer.html">Offers &amp; Deals</a></li>
+                    <li><a href="booking.html">Book a Stay</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="ss-mobile-actions" data-ss-mobile-auth>
+                    <a href="register.html" class="ss-btn-outline">Register (Free)</a>
+                    <a href="login.html" class="ss-btn-gold">Sign in</a>
+                </div>
+            </div>
+
+        <!-- content begin -->
+        <div id="content" class="no-bottom no-top">
+
+            <!-- float text begin -->
+            <div class="float-text">
+                <div class="de_social-icons">
+                    <a href="#"><i class="fa fa-facebook fa-lg"></i></a>
+                    <a href="#"><i class="fa fa-twitter fa-lg"></i></a>
+                    <a href="#"><i class="fa fa-instagram fa-lg"></i></a>
+                </div>
+                <span><a href="booking.html">Book Now</a></span>
+            </div>
+            <!-- float text close --> 
+
+            <section class="no-top no-bottom jarallax vertical-center" data-video-src="mp4:video/local-video.mp4">
+                <div class="de-overlay v-center t5">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 offset-lg-3 text-center">
+                                <h1>Enjoy Your<br>Dream Vacation</h1>
+                                <p class="lead">Lorem ipsum enim dolor ea anim reprehenderit laboris aliquip sed dolore.</p>
+                                <a class="btn-main" href="room.html"><span>Choose Room</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>            
+
+        </div>
+
+        <!-- Javascript Files
+    ================================================== -->
+        <script src="js/plugins.js"></script>
+        <script src="js/designesia.js"></script>
+        <script src="js/seaside-app.js"></script>
+
+    </body>
+</html>

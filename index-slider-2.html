@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Seaside Hotel</title>
+        <link rel="icon" href="images/icon.png" type="image/gif" sizes="16x16">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="">
+        <meta name="keywords" content="">
+        <meta name="author" content="">
+
+        <!-- CSS Files
+        ================================================== -->
+        <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css" id="bootstrap">
+        <link rel="stylesheet" href="css/plugins.css" type="text/css">
+        <link rel="stylesheet" href="css/style.css" type="text/css">
+        <link rel="stylesheet" href="css/color.css" type="text/css">
+
+        <!-- supersized -->
+        <link rel='stylesheet' href='js/supersized/css/supersized.css' type='text/css'>
+        <link rel='stylesheet' href='js/supersized/theme/supersized.shutter.css' type='text/css'>
+
+        <!-- color scheme -->
+        <link rel="stylesheet" href="css/colors/brown.css" type="text/css" id="colors">
+        <link rel="stylesheet" href="css/seaside-enhancements.css" type="text/css">
+    </head>
+
+    <body>
+        
+        <header class="ss-header" aria-label="Main navigation">
+                <div class="container">
+                    <div class="ss-navbar">
+                        <a href="index.html" class="ss-brand">
+                            <img src="images/logo.png" alt="Seaside Hotel">
+                        </a>
+
+                        <ul class="ss-nav-links">
+                            <li><a href="index.html" class="active"><i class="fa fa-bed"></i> Stays</a></li>
+                            <li><a href="room.html">Rooms</a></li>
+                            <li><a href="offer.html"><i class="fa fa-tag"></i> Offers</a></li>
+                            <li><a href="booking.html">Booking</a></li>
+                            <li><a href="gallery.html">Gallery</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+
+                        <div class="ss-nav-actions">
+                            <span class="ss-currency-pill" title="Prices displayed in Indian Rupees">INR &#8377;</span>
+                            <div data-ss-auth-slot>
+                                <a href="register.html" class="ss-btn-outline">Register</a>
+                                <a href="login.html" class="ss-btn-gold">Sign in</a>
+                            </div>
+                            <button type="button" id="ss-mobile-toggle" class="ss-mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+                                <i class="fa fa-bars"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div id="ss-mobile-drawer" class="ss-mobile-drawer" aria-label="Mobile menu">
+                <ul>
+                    <li><a href="index.html">Home / Stays</a></li>
+                    <li><a href="room.html">Rooms (3 Columns)</a></li>
+                    <li><a href="room-2-cols.html">Rooms (2 Columns)</a></li>
+                    <li><a href="offer.html">Offers &amp; Deals</a></li>
+                    <li><a href="booking.html">Book a Stay</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="ss-mobile-actions" data-ss-mobile-auth>
+                    <a href="register.html" class="ss-btn-outline">Register (Free)</a>
+                    <a href="login.html" class="ss-btn-gold">Sign in</a>
+                </div>
+            </div>
+
+        <!-- content begin -->
+        <div id="content" class="no-bottom no-top">
+
+            <!-- float text begin -->
+            <div class="float-text">
+                <div class="de_social-icons">
+                    <a href="#"><i class="fa fa-facebook fa-lg"></i></a>
+                    <a href="#"><i class="fa fa-twitter fa-lg"></i></a>
+                    <a href="#"><i class="fa fa-instagram fa-lg"></i></a>
+                </div>
+                <span><a href="booking.html">Book Now</a></span>
+            </div>
+            <!-- float text close --> 
+
+            <div class='slider-overlay'></div>
+
+            <div id="slidecaption"></div>
+
+            <div class="container">    
+            <div id="prevthumb"></div>
+                <div id="nextthumb"></div>
+                
+                <!--Arrow Navigation-->
+                <a id="prevslide" class="load-item"></a>
+                <a id="nextslide" class="load-item"></a>
+                
+            <!--Time Bar-->
+                <div id="progress-back" class="load-item">
+                    <div id="progress-bar"></div>
+                </div>
+                <!--Control Bar-->
+                <div id="controls-wrapper" class="load-item">
+                    <div id="controls">
+                        
+                        <a id="play-button"><span id="pauseplay" class="play"></span></a>
+                    
+                        <!--Slide counter-->
+                        <div id="slidecounter">
+                            <span class="slidenumber"></span> / <span class="totalslides"></span>
+                        </div>
+                        
+                        <!--Navigation-->
+                        <ul id="slide-list"></ul>
+                        
+                    </div>
+                </div>
+                </div>
+
+            
+        </div>
+
+        <!-- Javascript Files
+    ================================================== -->
+        <script src="js/plugins.js"></script>
+        <script src="js/designesia.js"></script>
+        <script src="js/seaside-app.js"></script>
+
+        <!-- Supersized -->
+        <script src='js/supersized/js/supersized.3.2.7.js'></script>
+        <script src='js/supersized/theme/supersized.shutter.min.js'></script>
+
+        <script>
+            jQuery(function($){
+                                                        
+                    var slides=[];
+                    slides.push({image : 'images/slider/4.jpg', title : "<div class='slider-text'><h3 class='bg wow fadeInUp' data-wow-delay='.5s'>Welcome to Seaside</h3><h4 class='bg wow fadeInUp' data-wow-delay='.8s'>Enjoy Greatest Pleasure in Our Hotel</h4><a class='btn-line wow fadeInUp' data-wow-delay='1s' href='about.html'><span>Our Facilities</span></a></div>", thumb : '', url : ''});  
+
+                    slides.push({image : 'images/slider/5.jpg', title : "<div class='slider-text'><h3 class='bg wow fadeInUp' data-wow-delay='.5s'>Enjoy Your Moment</h3><h4 class='bg wow fadeInUp' data-wow-delay='.8s'>Enjoy Greatest Pleasure in Our Hotel</h4><a class='btn-line wow fadeInUp' data-wow-delay='1s' href='about.html'><span>Our Facilities</span></a></div>", thumb : '', url : ''});  
+
+                    slides.push({image : 'images/slider/6.jpg', title : "<div class='slider-text'><h3 class='bg wow fadeInUp' data-wow-delay='.5s'>Back to Nature</h3><h4 class='bg wow fadeInUp' data-wow-delay='.8s'>Enjoy Greatest Pleasure in Our Hotel</h4><a class='btn-line wow fadeInUp' data-wow-delay='1s' href='about.html'><span>Our Facilities</span></a></div>", thumb : '', url : ''});  
+
+
+                $.supersized({
+                    // Functionality
+                    slide_interval      :   5000, // Length between transitions
+                    
+                    transition          :   6, // 0-None, 1-Fade, 2-Slide Top, 3-Slide Right, 4-Slide Bottom, 5-Slide Left, 6-Carousel Right, 7-Carousel Left
+                    transition_speed    :   500, // Speed of transition
+                    slide_links         :   'blank',    // Individual links for each slide (Options: false, 'num', 'name', 'blank')
+                    slides              :   slides,
+                    autoplay            :   1,                  
+                    fit_always          :   0,
+                    performance         :   0,
+                    image_protect       :   1        // Disables image dragging and right click with Javascript
+                });
+
+                jQuery("#pauseplay").toggle(
+                function () {
+                    jQuery(this).addClass("pause");
+                },
+                function () {
+                    jQuery(this).removeClass("pause").addClass("play");
+                });
+
+            jQuery("#pauseplay").stop().fadeTo(150, .5);
+            jQuery("#pauseplay").hover(
+                function () {
+                    jQuery(this).stop().fadeTo(150, 1);
+                },
+                function () {
+                    jQuery(this).stop().fadeTo(150, .5);
+                });
+
+            });
+        </script>
+
+    </body>
+</html>

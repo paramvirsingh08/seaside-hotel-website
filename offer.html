@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Offers &amp; Deals — Seaside Hotel</title>
+        <link rel="icon" href="images/icon.png" type="image/gif" sizes="16x16">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#15110d">
+        <link rel="manifest" href="manifest.json">
+        <meta name="description" content="Explore exclusive room discounts, new user welcome offers, and dining packages at Seaside Hotel.">
+
+        <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css" id="bootstrap">
+        <link rel="stylesheet" href="css/plugins.css" type="text/css">
+        <link rel="stylesheet" href="css/style.css" type="text/css">
+        <link rel="stylesheet" href="css/color.css" type="text/css">
+        <link rel="stylesheet" href="css/colors/brown.css" type="text/css" id="colors">
+        <link rel="stylesheet" href="css/seaside-enhancements.css" type="text/css">
+    </head>
+
+    <body class="ss-page-offset">
+        <div id="wrapper">
+            <header class="ss-header ss-header-solid" aria-label="Main navigation">
+                <div class="container">
+                    <div class="ss-navbar">
+                        <a href="index.html" class="ss-brand">
+                            <img src="images/logo.png" alt="Seaside Hotel">
+                        </a>
+
+                        <ul class="ss-nav-links">
+                            <li><a href="index.html"><i class="fa fa-bed"></i> Stays</a></li>
+                            <li><a href="room.html">Rooms</a></li>
+                            <li><a href="offer.html" class="active"><i class="fa fa-tag"></i> Offers</a></li>
+                            <li><a href="booking.html">Booking</a></li>
+                            <li><a href="gallery.html">Gallery</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+
+                        <div class="ss-nav-actions">
+                            <span class="ss-currency-pill" title="Prices displayed in Indian Rupees">INR &#8377;</span>
+                            <div data-ss-auth-slot>
+                                <a href="register.html" class="ss-btn-outline">Register</a>
+                                <a href="login.html" class="ss-btn-gold">Sign in</a>
+                            </div>
+                            <button type="button" id="ss-mobile-toggle" class="ss-mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+                                <i class="fa fa-bars"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div id="ss-mobile-drawer" class="ss-mobile-drawer" aria-label="Mobile menu">
+                <ul>
+                    <li><a href="index.html">Home / Stays</a></li>
+                    <li><a href="room.html">Rooms (3 Columns)</a></li>
+                    <li><a href="room-2-cols.html">Rooms (2 Columns)</a></li>
+                    <li><a href="offer.html">Offers &amp; Deals</a></li>
+                    <li><a href="booking.html">Book a Stay</a></li>
+                    <li><a href="bookings.html">My Bookings</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="ss-mobile-actions" data-ss-mobile-auth>
+                    <a href="register.html" class="ss-btn-outline">Register (Free)</a>
+                    <a href="login.html" class="ss-btn-gold">Sign in</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="background" data-bgimage="url(images/background/8.jpg) fixed"></div>
+        <div id="content-absolute">
+            <section id="subheader" class="no-bg">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <h4>Exclusive</h4>
+                            <h1>Offers &amp; Deals</h1>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-main" class="no-bg no-top" aria-label="Offers list">
+                <div class="container">
+                    <div class="ss-filter-bar">
+                        <button type="button" class="ss-filter-btn active" data-offer-filter="all">All Offers</button>
+                        <button type="button" class="ss-filter-btn" data-offer-filter="new-user">New User Deals</button>
+                        <button type="button" class="ss-filter-btn" data-offer-filter="room">Room Deals</button>
+                        <button type="button" class="ss-filter-btn" data-offer-filter="dining">Culinary &amp; Dining</button>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-4 col-md-6" data-offer-category="new-user">
+                            <article class="ss-offer-card">
+                                <div class="ss-offer-media">
+                                    <img src="images/slider/3.jpg" alt="New User Welcome 15% Off" loading="lazy">
+                                    <span class="ss-offer-badge">New User &middot; 15% Off</span>
+                                </div>
+                                <div class="ss-offer-body">
+                                    <div class="ss-offer-validity">Valid on First Stay</div>
+                                    <h3>Welcome Member Offer</h3>
+                                    <p>New to Seaside? Sign up for free and enjoy 15% off your very first reservation across any city.</p>
+                                    <div class="ss-coupon-row">
+                                        <span class="ss-coupon-code">WELCOME15</span>
+                                        <button type="button" class="ss-copy-btn" data-copy-code="WELCOME15">Copy</button>
+                                    </div>
+                                    <a href="booking.html?offer=WELCOME15" class="ss-btn-gold w-100">Apply &amp; Book</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6" data-offer-category="room">
+                            <article class="ss-offer-card">
+                                <div class="ss-offer-media">
+                                    <img src="images/offer/3.jpg" alt="Flash Deal 40% Off" loading="lazy">
+                                    <span class="ss-offer-badge">Flash Deal &middot; 40% Off</span>
+                                </div>
+                                <div class="ss-offer-body">
+                                    <div class="ss-offer-validity">Limited Time Offer</div>
+                                    <h3>Suite Flash Sale</h3>
+                                    <p>Save up to 40% on Deluxe Rooms, Premier Rooms, and Family Suites when booked directly online.</p>
+                                    <div class="ss-coupon-row">
+                                        <span class="ss-coupon-code">FLASH40</span>
+                                        <button type="button" class="ss-copy-btn" data-copy-code="FLASH40">Copy</button>
+                                    </div>
+                                    <a href="booking.html?offer=FLASH40" class="ss-btn-gold w-100">Claim Flash Deal</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6" data-offer-category="room">
+                            <article class="ss-offer-card">
+                                <div class="ss-offer-media">
+                                    <img src="images/slider/5.jpg" alt="Weekend Escape 20% Off" loading="lazy">
+                                    <span class="ss-offer-badge">Save 20%</span>
+                                </div>
+                                <div class="ss-offer-body">
+                                    <div class="ss-offer-validity">Fri &ndash; Sun Stays</div>
+                                    <h3>Weekend Escape</h3>
+                                    <p>Unwind with complimentary breakfast for two, late checkout till 2 PM, and 20% off weekend tariffs.</p>
+                                    <div class="ss-coupon-row">
+                                        <span class="ss-coupon-code">WEEKEND20</span>
+                                        <button type="button" class="ss-copy-btn" data-copy-code="WEEKEND20">Copy</button>
+                                    </div>
+                                    <a href="booking.html?offer=WEEKEND20" class="ss-btn-gold w-100">Book Weekend</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6" data-offer-category="room">
+                            <article class="ss-offer-card">
+                                <div class="ss-offer-media">
+                                    <img src="images/slider/7.jpg" alt="Early Bird 25% Off" loading="lazy">
+                                    <span class="ss-offer-badge">Early Bird &middot; 25% Off</span>
+                                </div>
+                                <div class="ss-offer-body">
+                                    <div class="ss-offer-validity">Book 14+ Days Ahead</div>
+                                    <h3>Early Bird Advance Saver</h3>
+                                    <p>Reserve early and save 25% on room rates plus complimentary airport pickup on eligible suites.</p>
+                                    <div class="ss-coupon-row">
+                                        <span class="ss-coupon-code">EARLY25</span>
+                                        <button type="button" class="ss-copy-btn" data-copy-code="EARLY25">Copy</button>
+                                    </div>
+                                    <a href="booking.html?offer=EARLY25" class="ss-btn-gold w-100">Book Early</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6" data-offer-category="dining">
+                            <article class="ss-offer-card">
+                                <div class="ss-offer-media">
+                                    <img src="images/offer/1.jpg" alt="Shabu and Grill Dining Package" loading="lazy">
+                                    <span class="ss-offer-badge">Culinary</span>
+                                </div>
+                                <div class="ss-offer-body">
+                                    <div class="ss-offer-validity">Dinner Special</div>
+                                    <h3>Shabu &amp; Grill</h3>
+                                    <p>Enjoy our signature hot pot and grill dining package for two with complimentary welcome mocktails.</p>
+                                    <div class="ss-coupon-row">
+                                        <span class="ss-coupon-code">GRILLNIGHT</span>
+                                        <button type="button" class="ss-copy-btn" data-copy-code="GRILLNIGHT">Copy</button>
+                                    </div>
+                                    <a href="booking.html?offer=GRILLNIGHT" class="ss-btn-gold w-100">Add to Booking</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6" data-offer-category="dining">
+                            <article class="ss-offer-card">
+                                <div class="ss-offer-media">
+                                    <img src="images/offer/2.jpg" alt="Pay 1 Get 2 Buffet Deal" loading="lazy">
+                                    <span class="ss-offer-badge">Pay 1 Get 2</span>
+                                </div>
+                                <div class="ss-offer-body">
+                                    <div class="ss-offer-validity">In-House Guests</div>
+                                    <h3>Pay 1, Get 2 Dining</h3>
+                                    <p>Bring a guest for our chef's tasting dinner or Sunday brunch buffet and enjoy two meals for the price of one.</p>
+                                    <div class="ss-coupon-row">
+                                        <span class="ss-coupon-code">SHABU2FOR1</span>
+                                        <button type="button" class="ss-copy-btn" data-copy-code="SHABU2FOR1">Copy</button>
+                                    </div>
+                                    <a href="booking.html?offer=SHABU2FOR1" class="ss-btn-gold w-100">Claim Dining Deal</a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <div class="ss-member-banner">
+                            <div class="ss-member-banner-content" id="ss-member-banner-text">
+                                <h3>New here? Sign up &amp; save 15%</h3>
+                                <p>Create a free Seaside account to unlock member rates and promo code <code>WELCOME15</code> on your first stay.</p>
+                            </div>
+                            <div class="ss-member-actions">
+                                <a href="register.html" class="ss-btn-gold">Register Free</a>
+                                <a href="login.html" class="ss-btn-outline">Sign in</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="no-top pl20 pr20">
+                <div class="subfooter">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-6">&copy; Copyright 2026 - Seaside Hotel by <span class="id-color">Probild</span></div>
+                            <div class="col-md-6 text-right">
+                                <div class="social-icons ss-social-glass-group">
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="ss-social-glass-btn" aria-label="Seaside Hotel on Instagram">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="ss-social-glass-btn" aria-label="Seaside Hotel on Facebook">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                        </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" id="back-to-top"></a>
+            </footer>
+        </div>
+
+        <script src="js/plugins.js"></script>
+        <script src="js/designesia.js"></script>
+        <script src="js/seaside-app.js"></script>
+    </body>
+</html>

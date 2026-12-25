@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Seaside Hotel — Luxury Stays, Booking &amp; Exclusive Offers</title>
+        <link rel="icon" href="images/icon.png" type="image/gif" sizes="16x16">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#15110d">
+        <link rel="manifest" href="manifest.json">
+        <meta name="description" content="Book luxury stays at Seaside Hotel across India with flexible dates, member rewards, and exclusive room &amp; dining offers.">
+        <meta name="keywords" content="Seaside Hotel, hotel booking, luxury rooms, offers, India">
+        <meta name="author" content="Seaside Hotel">
+
+        <!-- CSS Files -->
+        <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css" id="bootstrap">
+        <link rel="stylesheet" href="css/plugins.css" type="text/css">
+        <link rel="stylesheet" href="css/style.css" type="text/css">
+        <link rel="stylesheet" href="css/color.css" type="text/css">
+        <link rel="stylesheet" href="css/colors/brown.css" type="text/css" id="colors">
+        <link rel="stylesheet" href="css/seaside-enhancements.css" type="text/css">
+    </head>
+
+    <body>
+        <div id="wrapper">
+            <!-- Top Navigation Bar (Booking-style layout, Seaside luxury theme) -->
+            <header class="ss-header" aria-label="Main navigation">
+                <div class="container">
+                    <div class="ss-navbar">
+                        <a href="index.html" class="ss-brand">
+                            <img src="images/logo.png" alt="Seaside Hotel">
+                        </a>
+
+                        <ul class="ss-nav-links">
+                            <li><a href="index.html" class="active"><i class="fa fa-bed"></i> Stays</a></li>
+                            <li><a href="room.html">Rooms</a></li>
+                            <li><a href="offer.html"><i class="fa fa-tag"></i> Offers</a></li>
+                            <li><a href="booking.html">Booking</a></li>
+                            <li><a href="gallery.html">Gallery</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+
+                        <div class="ss-nav-actions">
+                            <span class="ss-currency-pill" title="Prices displayed in Indian Rupees">INR &#8377;</span>
+                            <div data-ss-auth-slot>
+                                <a href="register.html" class="ss-btn-outline">Register</a>
+                                <a href="login.html" class="ss-btn-gold">Sign in</a>
+                            </div>
+                            <button type="button" id="ss-mobile-toggle" class="ss-mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+                                <i class="fa fa-bars"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div id="ss-mobile-drawer" class="ss-mobile-drawer" aria-label="Mobile menu">
+                <ul>
+                    <li><a href="index.html">Home / Stays</a></li>
+                    <li><a href="room.html">Rooms (3 Columns)</a></li>
+                    <li><a href="room-2-cols.html">Rooms (2 Columns)</a></li>
+                    <li><a href="offer.html">Offers &amp; Deals</a></li>
+                    <li><a href="booking.html">Book a Stay</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="ss-mobile-actions" data-ss-mobile-auth>
+                    <a href="register.html" class="ss-btn-outline">Register (Free)</a>
+                    <a href="login.html" class="ss-btn-gold">Sign in</a>
+                </div>
+            </div>
+
+            <!-- Hero Section with Crisp Native 1080p Video Background + Search Bar -->
+            <section class="no-top no-bottom ss-hero">
+                <div class="ss-hero-media" aria-hidden="true">
+                    <video id="ss-hero-video" class="ss-hero-video" autoplay muted loop playsinline preload="auto" poster="images/slider/1.jpg">
+                        <source src="video/local-video.mp4" type="video/mp4">
+                        <source src="video/local-video-1.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="ss-hero-shade"></div>
+                <div class="de-overlay">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-10">
+                                <span class="ss-hero-eyebrow">
+                                    <i class="fa fa-star"></i> New User Deal: 15% Off with code WELCOME15
+                                </span>
+                                <h1 class="ss-hero-title">Find your next luxury stay</h1>
+                                <p class="ss-hero-subtitle">
+                                    Search exclusive rooms and suites across Mumbai, Goa, New Delhi, and Jaipur with flexible check-in dates, instant confirmation, and member-only offers.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Booking.com-inspired Search Widget -->
+                        <form id="ss-hero-search-form" class="ss-search-shell" aria-label="Search hotel stays">
+                            <div class="ss-search-bar">
+                                <div class="ss-search-field">
+                                    <i class="fa fa-map-marker"></i>
+                                    <div class="ss-field-body">
+                                        <span class="ss-field-label">Destination</span>
+                                        <select id="ss-hero-destination" class="ss-field-select" name="destination">
+                                            <option value="New Delhi, India">New Delhi, India</option>
+                                            <option value="Mumbai, India" selected>Mumbai, India</option>
+                                            <option value="Goa, India">Goa, India</option>
+                                            <option value="Jaipur, India">Jaipur, India</option>
+                                            <option value="Udaipur, India">Udaipur, India</option>
+                                            <option value="Haryana, India">Haryana, India</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="ss-search-field">
+                                    <i class="fa fa-calendar"></i>
+                                    <div class="ss-field-body">
+                                        <span class="ss-field-label">Check-in &mdash; Check-out</span>
+                                        <input type="text" id="ss-hero-dates" class="ss-field-input" name="dates" readonly value="Select dates">
+                                    </div>
+                                </div>
+
+                                <div class="ss-search-field" id="ss-guests-trigger">
+                                    <i class="fa fa-user"></i>
+                                    <div class="ss-field-body">
+                                        <span class="ss-field-label">Guests &amp; Rooms</span>
+                                        <span id="ss-guests-summary" class="ss-field-input">2 adults &middot; 0 children &middot; 1 room</span>
+                                    </div>
+                                    <i class="fa fa-angle-down"></i>
+
+                                    <div id="ss-guests-popover" class="ss-guests-popover">
+                                        <div class="ss-guest-row">
+                                            <div>
+                                                <strong>Adults</strong>
+                                                <small>Ages 13 or above</small>
+                                            </div>
+                                            <div class="ss-stepper">
+                                                <button type="button" data-field="adults" data-guest-op="-1" aria-label="Decrease adults">&minus;</button>
+                                                <span id="ss-val-adults">2</span>
+                                                <button type="button" data-field="adults" data-guest-op="1" aria-label="Increase adults">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="ss-guest-row">
+                                            <div>
+                                                <strong>Children</strong>
+                                                <small>Ages 0&ndash;12</small>
+                                            </div>
+                                            <div class="ss-stepper">
+                                                <button type="button" data-field="children" data-guest-op="-1" aria-label="Decrease children">&minus;</button>
+                                                <span id="ss-val-children">0</span>
+                                                <button type="button" data-field="children" data-guest-op="1" aria-label="Increase children">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="ss-guest-row">
+                                            <div>
+                                                <strong>Rooms</strong>
+                                                <small>Up to 10 rooms</small>
+                                            </div>
+                                            <div class="ss-stepper">
+                                                <button type="button" data-field="rooms" data-guest-op="-1" aria-label="Decrease rooms">&minus;</button>
+                                                <span id="ss-val-rooms">1</span>
+                                                <button type="button" data-field="rooms" data-guest-op="1" aria-label="Increase rooms">+</button>
+                                            </div>
+                                        </div>
+                                        <button type="button" id="ss-guests-done" class="ss-popover-done">Done</button>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="ss-search-submit">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Flexible Date Options -->
+                        <div class="ss-flex-row">
+                            <span class="ss-flex-label">Flexible dates:</span>
+                            <button type="button" class="ss-flex-pill active" data-flex="Exact dates">Exact dates</button>
+                            <button type="button" class="ss-flex-pill" data-flex="± 1 day">&plusmn; 1 day</button>
+                            <button type="button" class="ss-flex-pill" data-flex="± 2 days">&plusmn; 2 days</button>
+                            <button type="button" class="ss-flex-pill" data-flex="± 3 days">&plusmn; 3 days</button>
+                            <button type="button" class="ss-flex-pill" data-flex="± 7 days">&plusmn; 7 days</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minimal Video Controls (Switch Coastal / Suite view) -->
+                <div class="ss-video-controls" aria-label="Background video view selector">
+                    <button type="button" class="ss-video-btn active" data-video-switch="video/local-video.mp4">
+                        <i class="fa fa-sun-o"></i> Coastal View
+                    </button>
+                    <button type="button" class="ss-video-btn" data-video-switch="video/local-video-1.mp4">
+                        <i class="fa fa-glass"></i> Suite Lounge
+                    </button>
+                </div>
+            </section>
+
+            <!-- Info Highlights Strip -->
+            <div class="no-top no-bottom bg-color text-light">
+                <div class="container-fluid">
+                    <div class="row g-0">
+                        <div class="col-md-4 p-3" data-bgcolor="rgba(0, 0, 0, .2)">
+                            <div class="info-box padding20">
+                                <i class="icon_clock_alt"></i>
+                                <div class="info-box_text">
+                                    <div class="info-box_title">Check-in &amp; Front Desk</div>
+                                    <div class="info-box_subtite">24/7 Support &middot; Flexible Cancellation</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 p-3" data-bgcolor="rgba(0, 0, 0, .4)">
+                            <div class="info-box padding20">
+                                <i class="icon_house_alt"></i>
+                                <div class="info-box_text">
+                                    <div class="info-box_title">Prime Locations</div>
+                                    <div class="info-box_subtite">Mumbai &middot; Goa &middot; New Delhi &middot; Jaipur</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 p-3" data-bgcolor="rgba(0, 0, 0, .6)">
+                            <div class="info-box padding20">
+                                <i class="icon_headphones"></i>
+                                <div class="info-box_text">
+                                    <div class="info-box_title">Reservation Desk</div>
+                                    <div class="info-box_subtite">+91-12345 67890 &middot; Best Rate Guarantee</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exclusive Offers & Deals Section -->
+            <section id="section-offers" class="ss-section">
+                <div class="container">
+                    <div class="ss-section-header">
+                        <div>
+                            <h2>Exclusive Offers &amp; Deals</h2>
+                            <p>Promotions, new user welcome savings, and seasonal dining packages.</p>
+                        </div>
+                        <a href="offer.html" class="ss-view-all">View all offers <i class="fa fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-4 col-md-6">
+                            <article class="ss-offer-card">
+                                <div class="ss-offer-media">
+                                    <img src="images/offer/3.jpg" alt="New User 15% Off Welcome Offer" loading="lazy">
+                                    <span class="ss-offer-badge">New User &middot; 15% Off</span>
+                                </div>
+                                <div class="ss-offer-body">
+                                    <div class="ss-offer-validity">First Booking Exclusive</div>
+                                    <h3>Welcome Member Offer</h3>
+                                    <p>Register a free account today and save 15% instantly on your very first Seaside Hotel reservation.</p>
+                                    <div class="ss-coupon-row">
+                                        <span class="ss-coupon-code">WELCOME15</span>
+                                        <button type="button" class="ss-copy-btn" data-copy-code="WELCOME15">Copy</button>
+                                    </div>
+                                    <a href="booking.html?offer=WELCOME15" class="ss-btn-gold w-100">Claim Offer</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6">
+                            <article class="ss-offer-card">
+                                <div class="ss-offer-media">
+                                    <img src="images/offer/1.jpg" alt="Weekend Escape 20% Off" loading="lazy">
+                                    <span class="ss-offer-badge">Save 20%</span>
+                                </div>
+                                <div class="ss-offer-body">
+                                    <div class="ss-offer-validity">Friday &ndash; Sunday Stays</div>
+                                    <h3>Weekend Escape Package</h3>
+                                    <p>Enjoy complimentary breakfast for two, late checkout till 2 PM, and 20% off deluxe rooms on weekends.</p>
+                                    <div class="ss-coupon-row">
+                                        <span class="ss-coupon-code">WEEKEND20</span>
+                                        <button type="button" class="ss-copy-btn" data-copy-code="WEEKEND20">Copy</button>
+                                    </div>
+                                    <a href="booking.html?offer=WEEKEND20" class="ss-btn-gold w-100">Book Weekend Deal</a>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6">
+                            <article class="ss-offer-card">
+                                <div class="ss-offer-media">
+                                    <img src="images/offer/2.jpg" alt="Early Bird 25% Off" loading="lazy">
+                                    <span class="ss-offer-badge">Early Bird &middot; 25% Off</span>
+                                </div>
+                                <div class="ss-offer-body">
+                                    <div class="ss-offer-validity">Book 14+ Days Ahead</div>
+                                    <h3>Early Bird Luxury Stay</h3>
+                                    <p>Plan ahead and unlock 25% savings plus complimentary airport pickup on eligible suites.</p>
+                                    <div class="ss-coupon-row">
+                                        <span class="ss-coupon-code">EARLY25</span>
+                                        <button type="button" class="ss-copy-btn" data-copy-code="EARLY25">Copy</button>
+                                    </div>
+                                    <a href="booking.html?offer=EARLY25" class="ss-btn-gold w-100">Apply Early Bird</a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- New User / Sign In Rewards Banner -->
+            <section class="ss-section ss-section-alt pt-5 pb-5">
+                <div class="container">
+                    <div class="ss-member-banner">
+                        <div class="ss-member-banner-content" id="ss-member-banner-text">
+                            <h3>New here? Sign up &amp; save 15%</h3>
+                            <p>Create a free Seaside account to unlock member rates, faster booking, and promo code <code>WELCOME15</code> on your first stay.</p>
+                        </div>
+                        <div class="ss-member-actions">
+                            <a href="register.html" class="ss-btn-gold">Register Free</a>
+                            <a href="login.html" class="ss-btn-outline">Sign in</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Popular Destinations Section -->
+            <section id="section-destinations" class="ss-section">
+                <div class="container">
+                    <div class="ss-section-header">
+                        <div>
+                            <h2>Popular Destinations</h2>
+                            <p>Handpicked Seaside properties across top leisure and business cities in India.</p>
+                        </div>
+                        <a href="booking.html" class="ss-view-all">Explore availability <i class="fa fa-arrow-right"></i></a>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-3 col-sm-6">
+                            <a href="booking.html?destination=Mumbai,+India" class="ss-dest-card">
+                                <img src="images/slider/2.jpg" alt="Seaside Mumbai" loading="lazy">
+                                <div class="ss-dest-overlay">
+                                    <h4>Mumbai</h4>
+                                    <span>From &#8377;2,900 / night</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <a href="booking.html?destination=Goa,+India" class="ss-dest-card">
+                                <img src="images/slider/4.jpg" alt="Seaside Goa" loading="lazy">
+                                <div class="ss-dest-overlay">
+                                    <h4>Goa</h4>
+                                    <span>From &#8377;3,900 / night</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <a href="booking.html?destination=New+Delhi,+India" class="ss-dest-card">
+                                <img src="images/slider/6.jpg" alt="Seaside New Delhi" loading="lazy">
+                                <div class="ss-dest-overlay">
+                                    <h4>New Delhi</h4>
+                                    <span>From &#8377;3,400 / night</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <a href="booking.html?destination=Jaipur,+India" class="ss-dest-card">
+                                <img src="images/slider/8.jpg" alt="Seaside Jaipur" loading="lazy">
+                                <div class="ss-dest-overlay">
+                                    <h4>Jaipur</h4>
+                                    <span>From &#8377;4,200 / night</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Rooms -->
+            <section class="jarallax" id="section-rooms">
+                <img src="images/background/7.jpg" class="jarallax-img" alt="Seaside Hotel Rooms Background">
+                <div class="container">
+                    <div class="row gx-4">
+                        <div class="col-lg-12 text-center">
+                            <h2 class="title center">Our Rooms
+                                <span class="small-border"></span>
+                            </h2>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="de-room">
+                                <div class="d-image">
+                                    <div class="d-label">only 2 room left</div>
+                                    <div class="d-details">
+                                        <span class="d-meta-1">
+                                            <img src="images/ui/user.svg" alt="">2 Guests
+                                        </span>
+                                        <span class="d-meta-2">
+                                            <img src="images/ui/floorplan.svg" alt="">30 ft
+                                        </span>
+                                    </div>
+                                    <a href="room-single.html">
+                                        <img src="images/room/1.jpg" class="img-fluid" alt="Standard Room" loading="lazy">
+                                        <img src="images/room/1-alt.jpg" class="d-img-hover img-fluid" alt="Standard Room Interior" loading="lazy">
+                                    </a>
+                                </div>
+
+                                <div class="d-text">
+                                    <h3>Standard Room</h3>
+                                    <p>Thoughtfully designed with a queen bed, high-speed Wi-Fi, smart TV, and serene lighting for comfortable solo or couple stays.</p>
+                                    <a href="booking.html?room=Standard+Room" class="btn-line"><span>Book Now For &#8377;2,900</span></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="de-room">
+                                <div class="d-image">
+                                    <div class="d-label">only 1 room left</div>
+                                    <div class="d-details">
+                                        <span class="d-meta-1">
+                                            <img src="images/ui/user.svg" alt="">2 Guests
+                                        </span>
+                                        <span class="d-meta-2">
+                                            <img src="images/ui/floorplan.svg" alt="">35 ft
+                                        </span>
+                                    </div>
+                                    <a href="room-single.html">
+                                        <img src="images/room/2.jpg" class="img-fluid" alt="Deluxe Room" loading="lazy">
+                                        <img src="images/room/2-alt.jpg" class="d-img-hover img-fluid" alt="Deluxe Room Interior" loading="lazy">
+                                    </a>
+                                </div>
+
+                                <div class="d-text">
+                                    <h3>Deluxe Room</h3>
+                                    <p>Spacious corner layout featuring a plush king bed, private balcony seating, rainfall shower, and complimentary breakfast.</p>
+                                    <a href="booking.html?room=Deluxe+Room" class="btn-line"><span>Book Now For &#8377;3,900</span></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="de-room">
+                                <div class="d-image">
+                                    <div class="d-label">only 3 room left</div>
+                                    <div class="d-details">
+                                        <span class="d-meta-1">
+                                            <img src="images/ui/user.svg" alt="">2 Guests
+                                        </span>
+                                        <span class="d-meta-2">
+                                            <img src="images/ui/floorplan.svg" alt="">40 ft
+                                        </span>
+                                    </div>
+                                    <a href="room-single.html">
+                                        <img src="images/room/3.jpg" class="img-fluid" alt="Premier Room" loading="lazy">
+                                        <img src="images/room/3-alt.jpg" class="d-img-hover img-fluid" alt="Premier Room Interior" loading="lazy">
+                                    </a>
+                                </div>
+
+                                <div class="d-text">
+                                    <h3>Premier Room</h3>
+                                    <p>Elevated hospitality with panoramic views, curated minibar, dedicated lounge seating, and priority 24-hour concierge service.</p>
+                                    <a href="booking.html?room=Premier+Room" class="btn-line"><span>Book Now For &#8377;4,900</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Luxury Experience Intro -->
+            <section id="section-intro" class="pt60" data-bgcolor="#79552A">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-3 col-6">
+                            <div class="spacer-double sm-hide"></div>
+                            <img src="images/misc/1.jpg" alt="Seaside Resort Poolside" class="img-responsive wow fadeInUp" data-wow-duration="1s" loading="lazy">
+                        </div>
+
+                        <div class="col-lg-3 col-6">
+                            <img src="images/misc/2.jpg" alt="Seaside Hotel Lobby" class="img-responsive wow fadeInUp" data-wow-duration="1.5s" loading="lazy">
+                        </div>
+
+                        <div class="col-lg-6 wow fadeIn">
+                            <div class="padding20">
+                                <h2 class="title mb10">The Luxury Experience<br>You'll Remember
+                                    <span class="small-border"></span>
+                                </h2>
+
+                                <p>From sun-drenched coastal suites to refined city retreats, every Seaside Hotel stay blends warm Indian hospitality with timeless comfort. Relax by the pool, savor chef-curated dining, and enjoy effortless online booking with exclusive member savings.</p>
+
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="booking.html" class="btn-line"><span>Book Now</span></a>
+                                    <a href="offer.html" class="btn-line"><span>View Offers</span></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="jarallax">
+                <img src="images/background/4.jpg" class="jarallax-img" alt="Guest Testimonials Background">
+                <div class="container">
+                    <div class="row gx-4">
+                        <div class="col-lg-12 text-center">
+                            <h2 class="title center">Testimonials
+                                <span class="small-border"></span>
+                            </h2>
+                        </div>
+
+                        <div class="col-md-8 offset-md-2 wow fadeInUp">
+                            <div id="testimonial-carousel-single" class="owl-carousel owl-theme wow fadeInUp">
+                                <blockquote class="testimonial-big">
+                                    <span class="d-testi">The rooms were clean, very comfortable, and the staff was amazing. They went over and beyond to help make our stay enjoyable. I highly recommend this hotel for anyone visiting downtown.</span>
+                                    <span class="name">Benedict Mervine, Guest</span>
+                                </blockquote>
+
+                                <blockquote class="testimonial-big">
+                                    <span class="d-testi">They were extremely accommodating and allowed us to check in early at 10 AM. The service was exceptional and the booking experience was seamless. Would definitely recommend to friends.</span>
+                                    <span class="name">Doretta Mccourtney, Guest</span>
+                                </blockquote>
+
+                                <blockquote class="testimonial-big">
+                                    <span class="d-testi">I had a wonderful experience at Seaside Hotel. Every staff member I encountered, from the valet to check-in to housekeeping, was delightful and eager to help!</span>
+                                    <span class="name">Carole Hunckler, Guest</span>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Multi-column Footer -->
+            <footer class="ss-footer">
+                <div class="container">
+                    <div class="row g-4">
+                        <div class="col-lg-4 col-md-6">
+                            <img src="images/logo.png" alt="Seaside Hotel" style="height:40px;margin-bottom:14px;">
+                            <p style="max-width:320px;line-height:1.65;">Luxury hotels &amp; coastal retreats across India. Direct bookings include best-price assurance and exclusive member deals.</p>
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-6">
+                            <h5>Explore</h5>
+                            <ul>
+                                <li><a href="room.html">Our Rooms</a></li>
+                                <li><a href="room-2-cols.html">Suites (2 Columns)</a></li>
+                                <li><a href="offer.html">Offers &amp; Deals</a></li>
+                                <li><a href="gallery.html">Gallery</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-6">
+                            <h5>Destinations</h5>
+                            <ul>
+                                <li><a href="booking.html?destination=Mumbai,+India">Mumbai</a></li>
+                                <li><a href="booking.html?destination=Goa,+India">Goa</a></li>
+                                <li><a href="booking.html?destination=New+Delhi,+India">New Delhi</a></li>
+                                <li><a href="booking.html?destination=Jaipur,+India">Jaipur</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-6">
+                            <h5>Account</h5>
+                            <ul>
+                                <li><a href="register.html">Register (New User)</a></li>
+                                <li><a href="login.html">Sign in</a></li>
+                                <li><a href="bookings.html">My Bookings</a></li>
+                                <li><a href="offer.html">Promo Codes</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-6">
+                            <h5>Support</h5>
+                            <ul>
+                                <li><a href="about.html">About Us</a></li>
+                                <li><a href="contact.html">Contact</a></li>
+                                <li><a href="tel:+911234567890">+91-12345 67890</a></li>
+                                <li><a href="mailto:contact@example.com">contact@example.com</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="ss-footer-bottom">
+                        <div>&copy; Copyright 2026 &ndash; Seaside Hotel by <span class="id-color">Probild</span> &middot; Template base by Designesia</div>
+                        <div class="social-icons ss-social-glass-group">
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="ss-social-glass-btn" aria-label="Seaside Hotel on Instagram">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="ss-social-glass-btn" aria-label="Seaside Hotel on Facebook">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" id="back-to-top"></a>
+            </footer>
+        </div>
+
+        <!-- Javascript Files -->
+        <script src="js/plugins.js"></script>
+        <script src="js/designesia.js"></script>
+        <script src="js/seaside-app.js"></script>
+    </body>
+</html>

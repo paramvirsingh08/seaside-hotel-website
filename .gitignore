@@ -1,0 +1,16 @@
+# OS generated files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+
+# Environment / local secrets
+.env
+.env.*
+
+# Logs
+*.log

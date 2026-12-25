@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Seaside Hotel</title>
+        <link rel="icon" href="images/icon.png" type="image/gif" sizes="16x16">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="">
+        <meta name="keywords" content="">
+        <meta name="author" content="">
+
+        <!-- CSS Files
+        ================================================== -->
+        <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css" id="bootstrap">
+        <link rel="stylesheet" href="css/plugins.css" type="text/css">
+        <link rel="stylesheet" href="css/style.css" type="text/css">
+        <link rel="stylesheet" href="css/color.css" type="text/css">
+
+        <!-- color scheme -->
+        <link rel="stylesheet" href="css/colors/brown.css" type="text/css" id="colors">
+        <link rel="stylesheet" href="css/seaside-enhancements.css" type="text/css">
+    </head>
+
+    <body>
+        
+        <header class="ss-header" aria-label="Main navigation">
+                <div class="container">
+                    <div class="ss-navbar">
+                        <a href="index.html" class="ss-brand">
+                            <img src="images/logo.png" alt="Seaside Hotel">
+                        </a>
+
+                        <ul class="ss-nav-links">
+                            <li><a href="index.html" class="active"><i class="fa fa-bed"></i> Stays</a></li>
+                            <li><a href="room.html">Rooms</a></li>
+                            <li><a href="offer.html"><i class="fa fa-tag"></i> Offers</a></li>
+                            <li><a href="booking.html">Booking</a></li>
+                            <li><a href="gallery.html">Gallery</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+
+                        <div class="ss-nav-actions">
+                            <span class="ss-currency-pill" title="Prices displayed in Indian Rupees">INR &#8377;</span>
+                            <div data-ss-auth-slot>
+                                <a href="register.html" class="ss-btn-outline">Register</a>
+                                <a href="login.html" class="ss-btn-gold">Sign in</a>
+                            </div>
+                            <button type="button" id="ss-mobile-toggle" class="ss-mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+                                <i class="fa fa-bars"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div id="ss-mobile-drawer" class="ss-mobile-drawer" aria-label="Mobile menu">
+                <ul>
+                    <li><a href="index.html">Home / Stays</a></li>
+                    <li><a href="room.html">Rooms (3 Columns)</a></li>
+                    <li><a href="room-2-cols.html">Rooms (2 Columns)</a></li>
+                    <li><a href="offer.html">Offers &amp; Deals</a></li>
+                    <li><a href="booking.html">Book a Stay</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="ss-mobile-actions" data-ss-mobile-auth>
+                    <a href="register.html" class="ss-btn-outline">Register (Free)</a>
+                    <a href="login.html" class="ss-btn-gold">Sign in</a>
+                </div>
+            </div>
+
+        <!-- content begin -->
+        <div id="content" class="no-bottom no-top">
+
+            <section id="de-carousel" class="no-top no-bottom carousel slide carousel-fade text-light" data-mdb-ride="carousel">
+              <!-- Indicators -->
+              <ol class="carousel-indicators">
+                <li data-mdb-target="#de-carousel" data-mdb-slide-to="0" class="active"></li>
+                <li data-mdb-target="#de-carousel" data-mdb-slide-to="1"></li>
+                <li data-mdb-target="#de-carousel" data-mdb-slide-to="2"></li>
+              </ol>
+
+              <!-- Inner -->
+              <div class="carousel-inner">
+                <!-- Single item -->
+                <div class="carousel-item active" data-bgimage="url(images/slider/r6.jpg)">
+                  <div class="mask">
+                    <div class="d-flex justify-content-center align-items-center h-100">
+                      <div class="container text-white">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 sm-mb-30">
+                                <h1 class="mb-3 wow fadeInRight"><span class="deco id-color d-block">Special Price</span>Presidential Suite</h1>
+                                <p class="lead wow fadeInRight" data-wow-delay=".3s">Room size: 30 ft, 1 King Bed or 2 Single Bed, View Beach, Breakfast Included</p>
+                                <div class="spacer-10"></div>
+                                <a href="room-single.html" class="btn-line wow fadeInRight" data-wow-delay=".6s">View Room Details</a>
+                            </div>
+                            <div class="col-lg-6">
+                                <img src="images/room/6.jpg" class="img-fluid wow fadeInRight" data-wow-delay=".6s" alt="">
+                            </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Single item -->
+                <div class="carousel-item" data-bgimage="url(images/slider/r3.jpg)">
+                  <div class="mask">
+                    <div class="d-flex justify-content-center align-items-center h-100">
+                      <div class="container text-white">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 sm-mb-30">
+                                <h1 class="mb-3 wow fadeInRight"><span class="deco id-color d-block">Best Seller</span>Premier Room</h1>
+                                <p class="lead wow fadeInRight" data-wow-delay=".3s">Room size: 30 ft, 1 King Bed or 2 Single Bed, View Beach, Breakfast Included</p>
+                                <div class="spacer-10"></div>
+                                <a href="room-single.html" class="btn-line wow fadeInRight" data-wow-delay=".6s">View Room Details</a>
+                            </div>
+                            <div class="col-lg-6">
+                                <img src="images/room/3.jpg" class="img-fluid wow fadeInRight" data-wow-delay=".6s" alt="">
+                            </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Single item -->
+                <div class="carousel-item" data-bgimage="url(images/slider/r4.jpg)">
+                  <div class="mask">
+                    <div class="d-flex justify-content-center align-items-center h-100">
+                      <div class="container text-white">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 sm-mb-30">
+                                <h1 class="mb-3 wow fadeInRight"><span class="deco id-color d-block">Special Price</span>Family Suite</h1>
+                                <p class="lead wow fadeInRight" data-wow-delay=".3s">Room size: 30 ft, 1 King Bed or 2 Single Bed, View Beach, Breakfast Included</p>
+                                <div class="spacer-10"></div>
+                                <a href="room-single.html" class="btn-line wow fadeInRight" data-wow-delay=".6s">View Room Details</a>
+                            </div>
+                            <div class="col-lg-6">
+                                <img src="images/room/4.jpg" class="img-fluid wow fadeInRight" data-wow-delay=".6s" alt="">
+                            </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+               </div>
+              <!-- Inner -->
+
+              <!-- Controls -->
+              <a class="carousel-control-prev" href="#de-carousel" role="button" data-mdb-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+              </a>
+              <a class="carousel-control-next" href="#de-carousel" role="button" data-mdb-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+              </a>
+            </section>
+
+        </div>
+
+        <!-- Javascript Files
+    ================================================== -->
+        <script src="js/plugins.js"></script>
+        <script src="js/designesia.js"></script>
+        <script src="js/seaside-app.js"></script>
+
+    </body>
+</html>

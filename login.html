@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Sign In — Seaside Hotel</title>
+        <link rel="icon" href="images/icon.png" type="image/gif" sizes="16x16">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#15110d">
+        <link rel="manifest" href="manifest.json">
+        <meta name="description" content="Sign in to your Seaside Hotel account to access member rates and exclusive offers.">
+
+        <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css" id="bootstrap">
+        <link rel="stylesheet" href="css/plugins.css" type="text/css">
+        <link rel="stylesheet" href="css/style.css" type="text/css">
+        <link rel="stylesheet" href="css/color.css" type="text/css">
+        <link rel="stylesheet" href="css/colors/brown.css" type="text/css" id="colors">
+        <link rel="stylesheet" href="css/seaside-enhancements.css" type="text/css">
+    </head>
+
+    <body>
+        <div id="wrapper">
+            <header class="ss-header ss-header-solid" aria-label="Main navigation">
+                <div class="container">
+                    <div class="ss-navbar">
+                        <a href="index.html" class="ss-brand">
+                            <img src="images/logo.png" alt="Seaside Hotel">
+                        </a>
+
+                        <ul class="ss-nav-links">
+                            <li><a href="index.html"><i class="fa fa-bed"></i> Stays</a></li>
+                            <li><a href="room.html">Rooms</a></li>
+                            <li><a href="offer.html"><i class="fa fa-tag"></i> Offers</a></li>
+                            <li><a href="booking.html">Booking</a></li>
+                            <li><a href="gallery.html">Gallery</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+
+                        <div class="ss-nav-actions">
+                            <span class="ss-currency-pill" title="Prices displayed in Indian Rupees">INR &#8377;</span>
+                            <div data-ss-auth-slot>
+                                <a href="register.html" class="ss-btn-outline">Register</a>
+                                <a href="login.html" class="ss-btn-gold">Sign in</a>
+                            </div>
+                            <button type="button" id="ss-mobile-toggle" class="ss-mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+                                <i class="fa fa-bars"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div id="ss-mobile-drawer" class="ss-mobile-drawer" aria-label="Mobile menu">
+                <ul>
+                    <li><a href="index.html">Home / Stays</a></li>
+                    <li><a href="room.html">Rooms (3 Columns)</a></li>
+                    <li><a href="room-2-cols.html">Rooms (2 Columns)</a></li>
+                    <li><a href="offer.html">Offers &amp; Deals</a></li>
+                    <li><a href="booking.html">Book a Stay</a></li>
+                    <li><a href="bookings.html">My Bookings</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="ss-mobile-actions" data-ss-mobile-auth>
+                    <a href="register.html" class="ss-btn-outline">Register (Free)</a>
+                    <a href="login.html" class="ss-btn-gold">Sign in</a>
+                </div>
+            </div>
+
+            <main class="ss-auth-page">
+                <div class="ss-auth-shell">
+                    <div class="ss-auth-aside">
+                        <div>
+                            <span class="ss-hero-eyebrow"><i class="fa fa-star"></i> Member Portal</span>
+                            <h2>Welcome back to Seaside</h2>
+                            <p style="color:rgba(255,255,255,0.84);">Sign in to access saved guest details, member-only deals, and instant promo code booking.</p>
+                            <ul class="ss-auth-perks">
+                                <li><i class="fa fa-check-circle"></i> Member pricing across Mumbai, Goa, New Delhi &amp; Jaipur</li>
+                                <li><i class="fa fa-check-circle"></i> Automatic guest detail pre-fill on booking forms</li>
+                                <li><i class="fa fa-check-circle"></i> Unlock <code>WELCOME15</code>, <code>WEEKEND20</code> &amp; <code>EARLY25</code></li>
+                            </ul>
+                        </div>
+                        <small style="color:rgba(255,255,255,0.65);">New to Seaside? <a href="register.html" style="color:#f6d5a8;font-weight:600;">Create a free account</a></small>
+                    </div>
+
+                    <div class="ss-auth-form-panel">
+                        <div class="ss-auth-tabs">
+                            <a href="login.html" class="ss-auth-tab active">Sign in</a>
+                            <a href="register.html" class="ss-auth-tab">Create Account</a>
+                        </div>
+
+                        <div class="ss-demo-note">
+                            <i class="fa fa-info-circle" style="margin-top:2px;"></i>
+                            <span><strong>Demo Auth Mode:</strong> Sign in with the account you created in Register (stored locally in your browser via <code>localStorage</code>).</span>
+                        </div>
+
+                        <form id="ss-login-form" novalidate>
+                            <div id="ss-login-msg" class="ss-form-msg"></div>
+
+                            <div class="ss-input-group">
+                                <label for="login-email">Email Address *</label>
+                                <input type="email" id="login-email" name="email" placeholder="you@example.com" required autocomplete="email">
+                            </div>
+
+                            <div class="ss-input-group">
+                                <label for="login-password">Password *</label>
+                                <div class="ss-input-wrap">
+                                    <input type="password" id="login-password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+                                    <button type="button" class="ss-pw-toggle" data-target="login-password" aria-label="Show password"><i class="fa fa-eye"></i></button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="ss-btn-gold w-100" style="padding:12px 18px;font-size:14.5px;margin-top:6px;">
+                                Sign in to Seaside
+                            </button>
+                        </form>
+
+                        <p class="text-center mt-3 mb-0" style="font-size:13px;color:var(--ss-muted);">
+                            New user? <a href="register.html" style="color:var(--ss-gold);font-weight:600;">Register free &amp; get 15% off</a>
+                        </p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <script src="js/plugins.js"></script>
+        <script src="js/designesia.js"></script>
+        <script src="js/seaside-app.js"></script>
+    </body>
+</html>

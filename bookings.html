@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>My Bookings — Seaside Hotel</title>
+        <link rel="icon" href="images/icon.png" type="image/gif" sizes="16x16">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#15110d">
+        <meta name="description" content="Manage your Seaside Hotel reservations, print digital booking passes, or rebook your stay.">
+        <link rel="manifest" href="manifest.json">
+
+        <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css" id="bootstrap">
+        <link rel="stylesheet" href="css/plugins.css" type="text/css">
+        <link rel="stylesheet" href="css/style.css" type="text/css">
+        <link rel="stylesheet" href="css/color.css" type="text/css">
+        <link rel="stylesheet" href="css/colors/brown.css" type="text/css" id="colors">
+        <link rel="stylesheet" href="css/seaside-enhancements.css" type="text/css">
+    </head>
+
+    <body class="ss-page-offset">
+        <header class="ss-header ss-header-solid" aria-label="Main navigation">
+            <div class="container">
+                <div class="ss-navbar">
+                    <a href="index.html" class="ss-brand">
+                        <img src="images/logo.png" alt="Seaside Hotel">
+                    </a>
+
+                    <ul class="ss-nav-links">
+                        <li><a href="index.html"><i class="fa fa-bed"></i> Stays</a></li>
+                        <li><a href="room.html">Rooms</a></li>
+                        <li><a href="offer.html"><i class="fa fa-tag"></i> Offers</a></li>
+                        <li><a href="booking.html" class="active">Booking</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+
+                    <div class="ss-nav-actions">
+                        <span class="ss-currency-pill" title="Prices displayed in Indian Rupees">INR &#8377;</span>
+                        <div data-ss-auth-slot>
+                            <a href="register.html" class="ss-btn-outline">Register</a>
+                            <a href="login.html" class="ss-btn-gold">Sign in</a>
+                        </div>
+                        <button type="button" id="ss-mobile-toggle" class="ss-mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+                            <i class="fa fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div id="ss-mobile-drawer" class="ss-mobile-drawer" aria-label="Mobile menu">
+            <ul>
+                <li><a href="index.html">Home / Stays</a></li>
+                <li><a href="room.html">Rooms (3 Columns)</a></li>
+                <li><a href="room-2-cols.html">Rooms (2 Columns)</a></li>
+                <li><a href="offer.html">Offers &amp; Deals</a></li>
+                <li><a href="booking.html">Book a Stay</a></li>
+                <li><a href="bookings.html">My Bookings</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="ss-mobile-actions" data-ss-mobile-auth>
+                <a href="register.html" class="ss-btn-outline">Register (Free)</a>
+                <a href="login.html" class="ss-btn-gold">Sign in</a>
+            </div>
+        </div>
+
+        <div id="background" data-bgimage="url(images/background/2.jpg) fixed"></div>
+        <div id="content-absolute">
+            <section id="subheader" class="no-bg">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <h4>Manage Stays</h4>
+                            <h1>My Bookings</h1>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-main" class="no-bg no-top" aria-label="Saved reservations">
+                <div class="container">
+                    <div class="ss-bookings-toolbar de-content-overlay mb-4">
+                        <div>
+                            <h3 class="mb-1" id="ss-bookings-heading">Your Reservations</h3>
+                            <p class="mb-0" id="ss-bookings-sub" style="color:rgba(255,255,255,0.75);font-size:14px;">
+                                Stored locally in your browser (demo mode) so your booking history works offline and on GitHub Pages.
+                            </p>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" id="ss-load-sample-booking" class="ss-btn-outline">
+                                <i class="fa fa-magic"></i> Load Sample Booking
+                            </button>
+                            <a href="booking.html" class="ss-btn-gold">
+                                <i class="fa fa-plus"></i> New Booking
+                            </a>
+                        </div>
+                    </div>
+
+                    <div id="ss-bookings-list" class="row g-4"></div>
+                </div>
+            </section>
+
+            <footer class="no-top pl20 pr20">
+                <div class="subfooter">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-6">&copy; Copyright 2026 - Seaside Hotel by <span class="id-color">Probild</span></div>
+                            <div class="col-md-6 text-right">
+                                <div class="social-icons ss-social-glass-group">
+                                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="ss-social-glass-btn" aria-label="Seaside Hotel on Instagram">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                        </svg>
+                                    </a>
+                                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="ss-social-glass-btn" aria-label="Seaside Hotel on Facebook">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" id="back-to-top"></a>
+            </footer>
+        </div>
+
+        <script src="js/plugins.js"></script>
+        <script src="js/designesia.js"></script>
+        <script src="js/seaside-app.js"></script>
+    </body>
+</html>
