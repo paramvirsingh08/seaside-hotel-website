@@ -1,5 +1,5 @@
 /* Seaside Hotel Service Worker — Network-First with Offline Fallback */
-const CACHE_NAME = 'seaside-hotel-v1';
+const CACHE_NAME = 'seaside-hotel-v2';
 const CORE_ASSETS = [
   './index.html',
   './room.html',

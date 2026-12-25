@@ -108,12 +108,18 @@ body {
 /* ==================================================
  * Modern Top Navbar (iOS Liquid Glass)
  * ================================================== */
+/* Always keep modern fixed header pinned & visible (overrides legacy style.css & WOW.js) */
+header.ss-header,
 .ss-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1030;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1030 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  animation: none !important;
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(20px) saturate(150%);
   -webkit-backdrop-filter: blur(20px) saturate(150%);
@@ -122,6 +128,17 @@ body {
   transition: background 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
   height: auto !important;
   padding: 0 !important;
+}
+
+/* Never let legacy WOW.js hide core headings/sections while waiting for jPreLoader */
+#subheader h1,
+#subheader h4,
+#section-main,
+footer.no-top,
+footer.ss-footer {
+  visibility: visible !important;
+  opacity: 1 !important;
+  animation: none !important;
 }
 
 .ss-header.scrolled,
@@ -418,7 +435,7 @@ section.ss-hero {
   min-height: 90vh;
   display: flex;
   align-items: center;
-  padding: 130px 0 95px;
+  padding: 130px 0 95px !important;
   overflow: visible;
   background: transparent !important;
 }
@@ -2452,19 +2469,116 @@ footer .social-icons {
   }
 }
 
-/* Responsive Breakpoints */
+/* Responsive Breakpoints & Mobile/Tablet Smoothness */
+#jpreOverlay,
+#jpreLoader,
+#jpreBar,
+#jprePercentage,
+#jpreSlide {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+body {
+  display: block !important;
+}
+
+a, button, input, select, textarea, label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(202, 142, 70, 0.22);
+}
+
 @media (max-width: 1200px) {
   .ss-nav-links {
     display: none;
   }
   .ss-mobile-toggle {
     display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
   }
+  /* Balanced 2x2 search bar on tablets (no empty orphan slot) */
   .ss-search-bar {
     grid-template-columns: 1fr 1fr;
   }
   .ss-search-submit {
-    grid-column: 1 / -1;
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 1024px) {
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  /* Fix iOS Safari stretched fixed backgrounds */
+  #background,
+  .ss-auth-page {
+    background-attachment: scroll !important;
+  }
+
+  /* Lighter GPU blur for buttery 60fps scrolling on phones & tablets */
+  .ss-liquid-blobs span {
+    filter: blur(75px);
+    opacity: 0.3;
+  }
+  .ss-header,
+  .ss-mobile-drawer,
+  .ss-search-shell,
+  .ss-search-field,
+  .ss-offer-card,
+  .de-room,
+  .card-image-1,
+  .de-content-overlay,
+  .ss-member-banner,
+  .ss-price-card,
+  .ss-room-toolbar,
+  .ss-booking-card,
+  .ss-footer,
+  footer.no-top {
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  /* Prevent iOS Safari auto-zoom on form field focus (requires >=16px) */
+  .ss-field-input,
+  .ss-field-select,
+  .ss-glass-select,
+  .ss-input-group input,
+  .form-control,
+  #ss-concierge-input,
+  .de-number input,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Comfortable touch targets & smooth drawer scrolling */
+  .ss-mobile-drawer {
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  .ss-mobile-drawer li a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .ss-header {
+    padding-top: env(safe-area-inset-top) !important;
+  }
+  .ss-stepper button {
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .ss-price-card {
+    position: static;
+  }
+  .ss-page-offset #subheader {
+    padding-top: 120px;
   }
 }
 
@@ -2475,32 +2589,233 @@ footer .social-icons {
   .ss-nav-actions .ss-user-menu {
     display: none;
   }
-  section.ss-hero {
-    min-height: auto;
-    padding: 110px 0 88px;
+  .ss-header,
+  .ss-header.scrolled,
+  .ss-header.ss-header-solid {
+    background: linear-gradient(rgba(16, 12, 9, 0.72), rgba(16, 12, 9, 0.72)), rgba(255, 255, 255, 0.08);
   }
-  .ss-video-controls {
-    left: 14px;
-    bottom: 14px;
+  .ss-brand img {
+    height: 38px;
+  }
+  .ss-navbar {
+    min-height: 68px;
+  }
+  .ss-mobile-drawer {
+    top: calc(68px + env(safe-area-inset-top));
+  }
+  section.ss-hero {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    padding: calc(104px + env(safe-area-inset-top)) 0 28px !important;
+  }
+  .ss-hero-eyebrow {
+    font-size: 11px;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+  }
+  .ss-hero-title {
+    font-size: 1.95rem;
+  }
+  .ss-hero-subtitle {
+    font-size: 0.96rem;
+    margin-bottom: 20px;
   }
   .ss-search-bar {
     grid-template-columns: 1fr;
+  }
+  .ss-search-submit {
+    min-height: 52px;
   }
   .ss-guests-popover {
     left: 0;
     right: 0;
     width: auto;
   }
+  /* Keep video switcher in normal flow on phones so it never overlaps Flexible dates */
+  .ss-video-controls {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    align-self: center;
+    margin: 18px auto 0;
+    z-index: 4;
+  }
+  .ss-flex-row {
+    gap: 6px;
+  }
+  .ss-flex-pill {
+    padding: 6px 11px;
+    min-height: 34px;
+  }
+  /* Mobile-friendly stacked Date Range Picker */
+  .daterangepicker {
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: 75dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .daterangepicker .drp-calendar {
+    max-width: 100% !important;
+    width: 100% !important;
+    float: none !important;
+  }
+  /* Tighter inner card padding & responsive heading prevent overflow on 390px phones */
+  #subheader {
+    padding: 60px 0 36px;
+  }
+  #subheader h1 {
+    font-size: clamp(1.75rem, 8.2vw, 2.25rem) !important;
+    letter-spacing: 0.1em !important;
+    line-height: 1.15;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  .de-content-overlay {
+    padding: 20px 16px !important;
+    border-radius: 14px;
+  }
+  .guests-n-rooms {
+    padding: 12px 0;
+  }
+  .guests-n-rooms .row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 !important;
+  }
+  .guests-n-rooms .row > [class*="col-"] {
+    width: 100% !important;
+    padding: 0 !important;
+    min-width: 0;
+  }
+  .guests-n-rooms h4 {
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .de-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+  .de-number .d-minus,
+  .de-number .d-plus {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 26px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+    font-size: 16px !important;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .de-number input {
+    width: 30px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    text-align: center;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .ss-room-toolbar {
+    padding: 14px;
+    gap: 10px;
+  }
+  .ss-room-controls {
+    width: 100%;
+  }
+  .ss-glass-select {
+    flex: 1 1 140px;
+    min-height: 42px;
+  }
+  .ss-compare-dock {
+    left: 12px;
+    right: 12px;
+    transform: translateY(100px);
+    max-width: calc(100vw - 24px);
+    justify-content: space-between;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 12.5px;
+  }
+  .ss-compare-dock.visible {
+    transform: translateY(0);
+  }
   .ss-auth-shell {
     grid-template-columns: 1fr;
   }
   .ss-auth-aside {
-    padding: 28px 24px;
+    padding: 24px 20px;
   }
   .ss-auth-form-panel {
-    padding: 28px 22px;
+    padding: 24px 18px;
   }
   .ss-member-banner {
-    padding: 24px 20px;
+    padding: 22px 18px;
+  }
+  .ss-section {
+    padding: 50px 0;
+  }
+  .ss-section-header h2 {
+    font-size: 1.55rem;
+  }
+  .ss-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+  .ss-bookings-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ss-contact-social {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* Compact circular Concierge button on phones so it never blocks text */
+  .ss-concierge-fab {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+    right: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .ss-concierge-fab span {
+    display: none;
+  }
+  .ss-concierge-fab i {
+    font-size: 20px;
+  }
+  .ss-concierge-panel {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    max-height: 70dvh;
+  }
+  #toTop,
+  #back-to-top {
+    right: 16px !important;
+    bottom: calc(74px + env(safe-area-inset-bottom)) !important;
+  }
+  .ss-modal-card {
+    padding: 22px 18px;
+    border-radius: 14px;
+  }
+  .ss-pass-header {
+    padding-right: 36px;
+    flex-wrap: wrap;
   }
 }

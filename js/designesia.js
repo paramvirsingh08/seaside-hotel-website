@@ -1273,7 +1273,7 @@ jQuery(document).ready(function () {
                 "timePicker": false,
                 "autoUpdateInput": true,
                 "locale": {
-                    "format": "MMMM DD, YYYY",
+                    "format": "MMM DD, YYYY",
                     "separator": " - ",
                     "applyLabel": "Apply",
                     "cancelLabel": "Cancel",
