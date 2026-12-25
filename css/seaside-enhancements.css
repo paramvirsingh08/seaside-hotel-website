@@ -95,7 +95,6 @@ body {
   100% { transform: translate3d(-10vw, -4vh, 0) scale(0.96); }
 }
 
-#wrapper,
 #content-absolute,
 #content {
   position: relative;
@@ -127,7 +126,7 @@ body {
 
 .ss-header.scrolled,
 .ss-header.ss-header-solid {
-  background: rgba(255, 255, 255, 0.09);
+  background: linear-gradient(rgba(16, 12, 9, 0.52), rgba(16, 12, 9, 0.52)), rgba(255, 255, 255, 0.09);
   border-bottom-color: rgba(255, 255, 255, 0.2);
   box-shadow: 0 16px 44px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
@@ -218,6 +217,12 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+[data-ss-auth-slot] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .ss-currency-pill {
@@ -1963,6 +1968,7 @@ footer .social-icons {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding-right: 44px;
   padding-bottom: 14px;
   border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
   margin-bottom: 16px;
